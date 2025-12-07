@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>無課金の達人 - 動画広告スキップゲーム</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="game-container">
+        <!-- ヘッダー -->
+        <header class="game-header">
+            <h1>無課金の達人</h1>
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-label">スコア</span>
+                    <span class="stat-value" id="score">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">コンボ</span>
+                    <span class="stat-value" id="combo">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">ミス</span>
+                    <span class="stat-value" id="miss-count">0</span>
+                    <span class="stat-max">/3</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">残り時間</span>
+                    <span class="stat-value" id="time-left">120</span>
+                    <span class="stat-max">秒</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- メイン画面 -->
+        <main class="game-main">
+            <!-- 動画エリア -->
+            <div class="video-area" id="video-area">
+                <div class="video-placeholder" id="video-content">
+                    <div class="video-animation">
+                        <div class="floating-shapes">
+                            <div class="shape circle"></div>
+                            <div class="shape square"></div>
+                            <div class="shape triangle"></div>
+                            <div class="shape circle"></div>
+                            <div class="shape square"></div>
+                            <div class="shape triangle"></div>
+                            <div class="shape circle"></div>
+                        </div>
+                        <div class="stick-figure">
+                            <div class="head"></div>
+                            <div class="body"></div>
+                            <div class="arm left-arm"></div>
+                            <div class="arm right-arm"></div>
+                            <div class="leg left-leg"></div>
+                            <div class="leg right-leg"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 広告エリア -->
+                <div class="ad-overlay" id="ad-overlay" style="display: none;">
+                    <div class="ad-content">
+                        <h2>広告</h2>
+                        <p id="ad-text">この広告は架空のものです</p>
+                        <div class="ad-timer" id="ad-timer">スキップまで: 5秒</div>
+                    </div>
+                    
+                    <!-- スキップボタン -->
+                    <button class="skip-button" id="skip-button" style="display: none;">
+                        スキップ
+                    </button>
+                    
+                    <!-- ダミーボタンコンテナ -->
+                    <div id="dummy-buttons-container"></div>
+                </div>
+            </div>
+
+            <!-- タイミングインジケーター -->
+            <div class="timing-indicator" id="timing-indicator" style="display: none;">
+                <div class="indicator-track">
+                    <div class="perfect-zone"></div>
+                    <div class="great-zone"></div>
+                    <div class="indicator-progress" id="indicator-progress"></div>
+                </div>
+                <div class="zone-labels">
+                    <span class="zone-label perfect-label">PERFECT</span>
+                    <span class="zone-label great-label">GREAT</span>
+                    <span class="zone-label good-label">GOOD</span>
+                </div>
+            </div>
+
+            <!-- 判定表示 -->
+            <div class="judgment-display" id="judgment-display"></div>
+        </main>
+
+        <!-- スタート画面 -->
+        <div class="start-screen" id="start-screen">
+            <h2>無課金の達人</h2>
+            <p class="game-description">
+                動画広告を最適なタイミングでスキップせよ！<br>
+                PERFECT判定を連続で決めて高得点を狙おう！
+            </p>
+            <div class="instructions">
+                <h3>ルール</h3>
+                <ul>
+                    <li>広告が表示されたら待つ</li>
+                    <li>スキップボタンが表示されたらタイミングよく押す</li>
+                    <li><strong>PERFECT:</strong> 最初の0.1秒（100点+ボーナス）</li>
+                    <li><strong>GREAT:</strong> 最初の0.5秒（50点+ボーナス）</li>
+                    <li><strong>GOOD:</strong> 残りの時間（20点）</li>
+                    <li><strong>MISS:</strong> タイミング外（-50点、コンボリセット）</li>
+                    <li>ミス3回でゲームオーバー</li>
+                    <li>制限時間: 120秒</li>
+                </ul>
+            </div>
+            <button class="start-button" id="start-button">ゲームスタート</button>
+        </div>
+
+        <!-- ゲームオーバー画面 -->
+        <div class="game-over-screen" id="game-over-screen" style="display: none;">
+            <h2>ゲームオーバー</h2>
+            <p class="game-over-message">有料プランに課金してしまった・・</p>
+            <div class="final-stats">
+                <p class="final-score">最終スコア: <span id="final-score">0</span></p>
+                <p class="max-combo">最大コンボ: <span id="max-combo">0</span></p>
+            </div>
+            <button class="restart-button" id="restart-button">もう一度プレイ</button>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
