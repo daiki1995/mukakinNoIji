@@ -7,6 +7,11 @@
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+    <!-- BGM音源 -->
+    <audio id="bgm-audio" loop>
+        <source src="スキップ・パラダイス.mp3" type="audio/mpeg">
+    </audio>
+
     <div class="game-container">
         <!-- ヘッダー -->
         <header class="game-header">
@@ -114,6 +119,16 @@
                     <li>ミス3回でゲームオーバー</li>
                     <li>制限時間: 120秒</li>
                 </ul>
+            </div>
+            <div class="settings-section">
+                <h3>設定</h3>
+                <div class="setting-item">
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="bgm-toggle" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                    <span class="setting-label">BGM</span>
+                </div>
             </div>
             <button class="start-button" id="start-button">ゲームスタート</button>
         </div>

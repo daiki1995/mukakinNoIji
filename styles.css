@@ -581,17 +581,19 @@ body {
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
     z-index: 1000;
     padding: 20px;
+    overflow-y: auto;
 }
 
 .start-screen h2,
 .game-over-screen h2 {
-    font-size: 3rem;
+    font-size: 2.5rem;
     color: var(--neon-blue);
     text-shadow: 0 0 30px var(--neon-blue-glow);
-    margin-bottom: 30px;
+    margin-bottom: 20px;
+    margin-top: 20px;
 }
 
 .game-over-message {
@@ -603,25 +605,25 @@ body {
 }
 
 .game-description {
-    font-size: 1.2rem;
+    font-size: 1.1rem;
     text-align: center;
-    margin-bottom: 30px;
+    margin-bottom: 15px;
     color: var(--text-secondary);
 }
 
 .instructions {
     background: var(--card-bg);
-    padding: 30px;
+    padding: 20px;
     border-radius: 15px;
-    margin-bottom: 30px;
+    margin-bottom: 15px;
     max-width: 600px;
     border: 1px solid rgba(0, 217, 255, 0.2);
 }
 
 .instructions h3 {
     color: var(--neon-blue);
-    margin-bottom: 15px;
-    font-size: 1.5rem;
+    margin-bottom: 10px;
+    font-size: 1.3rem;
 }
 
 .instructions ul {
@@ -630,9 +632,10 @@ body {
 }
 
 .instructions li {
-    margin-bottom: 10px;
+    margin-bottom: 6px;
     padding-left: 20px;
     position: relative;
+    font-size: 0.95rem;
 }
 
 .instructions li:before {
@@ -767,4 +770,82 @@ body {
     .game-over-screen h2 {
         font-size: 2rem;
     }
+}
+
+/* 設定セクション */
+.settings-section {
+    background: var(--card-bg);
+    padding: 15px 25px;
+    border-radius: 15px;
+    margin-bottom: 15px;
+    max-width: 600px;
+    border: 1px solid rgba(0, 217, 255, 0.2);
+}
+
+.settings-section h3 {
+    color: var(--neon-blue);
+    margin-bottom: 10px;
+    font-size: 1.3rem;
+}
+
+.setting-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.setting-label {
+    font-size: 1.2rem;
+    color: var(--text-primary);
+}
+
+/* トグルスイッチ */
+.toggle-switch {
+    position: relative;
+    display: inline-block;
+    width: 60px;
+    height: 34px;
+}
+
+.toggle-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.toggle-slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #444;
+    transition: 0.4s;
+    border-radius: 34px;
+}
+
+.toggle-slider:before {
+    position: absolute;
+    content: "";
+    height: 26px;
+    width: 26px;
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    transition: 0.4s;
+    border-radius: 50%;
+}
+
+.toggle-switch input:checked + .toggle-slider {
+    background-color: var(--neon-blue);
+    box-shadow: 0 0 20px var(--neon-blue-glow);
+}
+
+.toggle-switch input:checked + .toggle-slider:before {
+    transform: translateX(26px);
+}
+
+.toggle-slider:hover {
+    box-shadow: 0 0 10px rgba(0, 217, 255, 0.3);
 }

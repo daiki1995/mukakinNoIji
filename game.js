@@ -15,7 +15,18 @@ const gameState = {
     gameTimer: null,
     adTimer: null,
     indicatorTimer: null,
+    bgmEnabled: true, // BGM有効状態
 };
+
+// BGM要素
+const bgmAudio = document.getElementById('bgm-audio');
+const bgmToggle = document.getElementById('bgm-toggle');
+
+// BGMの初期設定
+if (bgmAudio) {
+    bgmAudio.volume = 0.3; // 音量を30%に設定
+    bgmAudio.loop = true;
+}
 
 // タイミング判定の定義
 const TIMING = {
@@ -46,6 +57,23 @@ const elements = {
     dummyButtonsContainer: document.getElementById('dummy-buttons-container'),
 };
 
+// BGMトグルのイベントリスナー
+if (bgmToggle) {
+    bgmToggle.addEventListener('change', () => {
+        gameState.bgmEnabled = bgmToggle.checked;
+        console.log('BGM設定変更:', gameState.bgmEnabled);
+        
+        if (gameState.bgmEnabled && gameState.isPlaying && !gameState.isAdShowing && bgmAudio) {
+            bgmAudio.play()
+                .then(() => console.log('BGMオン'))
+                .catch(e => console.error('BGM再生エラー:', e));
+        } else if (bgmAudio) {
+            bgmAudio.pause();
+            console.log('BGMオフ');
+        }
+    });
+}
+
 // ゲーム開始
 elements.startButton.addEventListener('click', startGame);
 elements.restartButton.addEventListener('click', () => {
@@ -68,6 +96,19 @@ function startGame() {
     // UI更新
     updateUI();
     elements.startScreen.style.display = 'none';
+    
+    // BGM再生開始
+    if (gameState.bgmEnabled && bgmAudio) {
+        bgmAudio.currentTime = 0;
+        bgmAudio.play()
+            .then(() => {
+                console.log('BGM再生開始');
+            })
+            .catch(e => {
+                console.error('BGM再生エラー:', e);
+                alert('BGMの再生に失敗しました。音声ファイル「スキップパラダイス.mp3」が存在することを確認してください。');
+            });
+    }
     
     // ゲームタイマー開始
     gameState.gameTimer = setInterval(() => {
@@ -92,6 +133,12 @@ function showAd() {
     
     gameState.isAdShowing = true;
     gameState.canSkip = false;
+    
+    // BGM停止
+    if (bgmAudio && !bgmAudio.paused) {
+        bgmAudio.pause();
+        console.log('BGM停止（広告表示）');
+    }
     
     // 残り時間に応じて待機時間を短くする（後半ほど短く）
     const timeProgress = 1 - (gameState.timeLeft / 120); // 0-1の範囲（0:開始時、1:終了時）
@@ -336,6 +383,13 @@ function closeAd() {
     gameState.canSkip = false;
     gameState.isAdShowing = false;
     
+    // BGM再開
+    if (gameState.bgmEnabled && gameState.isPlaying && bgmAudio) {
+        bgmAudio.play()
+            .then(() => console.log('BGM再開'))
+            .catch(e => console.error('BGM再開エラー:', e));
+    }
+    
     // インジケーターのタイマーをクリア
     if (gameState.indicatorTimer) {
         clearInterval(gameState.indicatorTimer);
@@ -383,6 +437,13 @@ function updateUI() {
 
 function gameOver() {
     gameState.isPlaying = false;
+    
+    // BGM停止
+    if (bgmAudio) {
+        bgmAudio.pause();
+        bgmAudio.currentTime = 0;
+        console.log('BGM停止（ゲームオーバー）');
+    }
     
     // タイマーをクリア
     if (gameState.gameTimer) {
