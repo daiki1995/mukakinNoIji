@@ -54,6 +54,10 @@ const elements = {
     restartButton: document.getElementById('restart-button'),
     finalScore: document.getElementById('final-score'),
     maxCombo: document.getElementById('max-combo'),
+    gameClearScreen: document.getElementById('game-clear-screen'),
+    restartButtonClear: document.getElementById('restart-button-clear'),
+    finalScoreClear: document.getElementById('final-score-clear'),
+    maxComboClear: document.getElementById('max-combo-clear'),
     dummyButtonsContainer: document.getElementById('dummy-buttons-container'),
 };
 
@@ -78,6 +82,10 @@ if (bgmToggle) {
 elements.startButton.addEventListener('click', startGame);
 elements.restartButton.addEventListener('click', () => {
     elements.gameOverScreen.style.display = 'none';
+    startGame();
+});
+elements.restartButtonClear.addEventListener('click', () => {
+    elements.gameClearScreen.style.display = 'none';
     startGame();
 });
 
@@ -116,7 +124,12 @@ function startGame() {
         elements.timeLeft.textContent = gameState.timeLeft;
         
         if (gameState.timeLeft <= 0) {
-            gameOver();
+            // 時間切れ時、ミス数が3未満ならクリア
+            if (gameState.missCount < 3) {
+                gameClear();
+            } else {
+                gameOver();
+            }
         }
     }, 1000);
     
@@ -130,6 +143,12 @@ function startGame() {
 
 function showAd() {
     if (!gameState.isPlaying) return;
+    
+    // 残り時間が10秒以下の場合は広告を表示しない
+    if (gameState.timeLeft <= 10) {
+        console.log('残り時間10秒以下のため広告をスキップ');
+        return;
+    }
     
     gameState.isAdShowing = true;
     gameState.canSkip = false;
@@ -405,7 +424,7 @@ function closeAd() {
     elements.adTimer.style.visibility = 'visible';
     
     // 次の広告をランダムな間隔で表示（後半になるほど頻繁に）
-    if (gameState.isPlaying) {
+    if (gameState.isPlaying && gameState.timeLeft > 10) {
         // 残り時間に応じて広告間隔を短くする
         const timeProgress = 1 - (gameState.timeLeft / 120); // 0-1の範囲（0:開始時、1:終了時）
         const baseDelay = 3000 - (timeProgress * 2000); // 3秒から1秒に短縮
@@ -413,7 +432,7 @@ function closeAd() {
         const nextAdDelay = Math.max(1000, baseDelay + randomDelay); // 最小1秒
         
         setTimeout(() => {
-            if (gameState.isPlaying) {
+            if (gameState.isPlaying && gameState.timeLeft > 10) {
                 showAd();
             }
         }, nextAdDelay);
@@ -461,6 +480,34 @@ function gameOver() {
     elements.finalScore.textContent = gameState.score;
     elements.maxCombo.textContent = gameState.maxCombo;
     elements.gameOverScreen.style.display = 'flex';
+}
+
+function gameClear() {
+    gameState.isPlaying = false;
+    
+    // BGM停止
+    if (bgmAudio) {
+        bgmAudio.pause();
+        bgmAudio.currentTime = 0;
+        console.log('BGM停止（ゲームクリア）');
+    }
+    
+    // タイマーをクリア
+    if (gameState.gameTimer) {
+        clearInterval(gameState.gameTimer);
+    }
+    if (gameState.indicatorTimer) {
+        clearInterval(gameState.indicatorTimer);
+    }
+    
+    // 広告を閉じる
+    elements.adOverlay.style.display = 'none';
+    elements.timingIndicator.style.display = 'none';
+    
+    // 結果表示
+    elements.finalScoreClear.textContent = gameState.score;
+    elements.maxComboClear.textContent = gameState.maxCombo;
+    elements.gameClearScreen.style.display = 'flex';
 }
 
 // キーボードショートカット（スペースキーでスキップ）

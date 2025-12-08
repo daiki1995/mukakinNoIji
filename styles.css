@@ -571,7 +571,8 @@ body {
 
 /* スタート画面 */
 .start-screen,
-.game-over-screen {
+.game-over-screen,
+.game-clear-screen {
     position: fixed;
     top: 0;
     left: 0;
@@ -588,7 +589,8 @@ body {
 }
 
 .start-screen h2,
-.game-over-screen h2 {
+.game-over-screen h2,
+.game-clear-screen h2 {
     font-size: 2.5rem;
     color: var(--neon-blue);
     text-shadow: 0 0 30px var(--neon-blue-glow);
@@ -596,10 +598,23 @@ body {
     margin-top: 20px;
 }
 
+.game-clear-screen h2 {
+    color: var(--perfect-color);
+    text-shadow: 0 0 30px var(--perfect-color);
+}
+
 .game-over-message {
     font-size: 1.5rem;
     color: var(--miss-color);
     text-shadow: 0 0 20px rgba(255, 51, 102, 0.5);
+    margin-bottom: 30px;
+    font-weight: bold;
+}
+
+.game-clear-message {
+    font-size: 1.5rem;
+    color: var(--perfect-color);
+    text-shadow: 0 0 20px var(--perfect-color);
     margin-bottom: 30px;
     font-weight: bold;
 }
